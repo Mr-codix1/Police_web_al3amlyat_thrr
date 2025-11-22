@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>تقرير عمليات — تنسيق متساوي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1a5fb4;
+      --primary-dark: #0d4a9e;
+      --success: #27ae60;
+      --danger: #e74c3c;
+      --light-bg: #f8fafc;
+      --card-bg: #ffffff;
+      --border: #e2e8f0;
+      --text: #2d3748;
+      --header-bg: linear-gradient(135deg, var(--primary), #2c7be5);
+      --list-bg: #f1f8ff;
+      --output-bg: #1e293b;
+      --output-text: #e2e8f0;
+    }
+
+    [data-theme="dark"] {
+      --light-bg: #0f172a;
+      --card-bg: #1e293b;
+      --border: #334155;
+      --text: #e2e8f0;
+      --header-bg: linear-gradient(135deg, #1e40af, #1d4ed8);
+      --list-bg: #1e293b;
+      --output-bg: #0f172a;
+      --output-text: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: var(--light-bg);
+      color: var(--text);
+      padding: 15px;
+      margin: 0;
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: 20px auto;
+      background: var(--card-bg);
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+
+    header {
+      background: var(--header-bg);
+      color: white;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    .theme-toggle {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: rgba(255,255,255,0.2);
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 18px;
+      backdrop-filter: blur(4px);
+      transition: all 0.3s;
+    }
+
+    .theme-toggle:hover {
+      background: rgba(255,255,255,0.3);
+      transform: rotate(20deg);
+    }
+
+    h1 {
+      margin: 0;
+      font-weight: 700;
+      font-size: 24px;
+    }
+
+    .section {
+      padding: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section:last-child { border-bottom: none; }
+
+    h2 {
+      font-size: 18px;
+      margin: 0 0 16px 0;
+      color: var(--primary);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+    }
+
+    [data-theme="dark"] h2 {
+      color: #60a5fa;
+    }
+
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 20px;
+      background: var(--primary);
+      border-radius: 3px;
+      margin-left: 10px;
+    }
+
+    [data-theme="dark"] h2::before {
+      background: #60a5fa;
+    }
+
+    label {
+      display: block;
+      margin: 12px 0 6px;
+      font-weight: 600;
+      font-size: 14px;
+      color: #94a3b8;
+    }
+
+    [data-theme="dark"] label {
+      color: #94a3b8;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 15px;
+      background: var(--card-bg);
+      color: var(--text);
+      transition: all 0.2s;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(26, 95, 180, 0.15);
+    }
+
+    .row {
+      display: flex;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .row > * { flex: 1; }
+    .row > *:last-child { flex: 0.25; }
+
+    .btn {
+      padding: 11px 16px;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: 0 4px 8px rgba(26, 95, 180, 0.3); }
+
+    .btn-success { background: var(--success); color: white; }
+    .btn-success:hover { background: #219653; }
+
+    .btn-warning {
+      background: #e67e22;
+      color: white;
+      width: 100%;
+      margin-top: 10px;
+    }
+    .btn-warning:hover { background: #d35400; }
+
+    .list-group {
+      background: var(--list-bg);
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 10px;
+      max-height: 180px;
+      overflow-y: auto;
+    }
+
+    .list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      background: var(--card-bg);
+      margin: 6px 0;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 15px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+
+    .list-item button {
+      background: var(--danger);
+      color: white;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-size: 14px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .output-box {
+      background: var(--output-bg);
+      color: var(--output-text);
+      padding: 20px;
+      font-family: 'Cairo', monospace;
+      white-space: pre-wrap;
+      direction: ltr;
+      text-align: left;
+      border-radius: 10px;
+      margin-top: 15px;
+      font-size: 14.5px;
+      line-height: 1.5;
+      overflow-x: auto;
+    }
+
+    .empty-list {
+      color: #94a3b8;
+      font-style: italic;
+      text-align: center;
+      padding: 12px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 20px 30px;
+      color: #94a3b8;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    @media (max-width: 600px) {
+      .row { flex-direction: column; }
+      .row > *:last-child { flex: 1; }
+      header { padding: 16px; }
+      h1 { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">
+        🌞
+      </button>
+      <h1>📝 تقرير عمليات — تنسيق متساوي</h1>
+    </header>
+
+    <div class="section">
+      <h2>الوقت والمسؤولون</h2>
+      <label>وقت الاستلام</label>
+      <input type="text" id="timeStart" placeholder="مثال: 6:00 صباحاً">
+
+      <label>وقت التسليم</label>
+      <input type="text" id="timeEnd" placeholder="مثال: 7:00 صباحاً">
+
+      <label>العمليات <small>(أدخل ID فقط أو <@ID>)</small></label>
+      <input type="text" id="operations" placeholder="مثال: 123456 أو <@123456>">
+
+      <label>نائب العمليات <small>(أدخل ID فقط أو <@ID>)</small></label>
+      <input type="text" id="deputy" placeholder="مثال: 789012 أو <@789012>">
+    </div>
+
+    <!-- القيادات -->
+    <div class="section">
+      <h2>القيادات</h2>
+      <div class="row">
+        <input type="text" id="leadershipInput" placeholder="أدخل رمز القيادة (مثل: P-003)">
+        <button class="btn btn-success" onclick="addSimpleItem('leadership', 'leadershipInput')">➕</button>
+      </div>
+      <div class="list-group" id="leadershipList">
+        <div class="empty-list">لا توجد قيادات مضافة</div>
+      </div>
+    </div>
+
+    <!-- الضباط -->
+    <div class="section">
+      <h2>الضباط</h2>
+      <div class="row">
+        <input type="text" id="officerName" placeholder="المسمى (مثل: درع 1)">
+        <input type="text" id="officerCode" placeholder="الرمز (سيُستخدم P-000 تلقائيًا)">
+        <button class="btn btn-success" onclick="addItem('officers', 'officerName', 'officerCode')">➕</button>
+      </div>
+      <div class="list-group" id="officersList">
+        <div class="empty-list">لا توجد ضباط مضافة بعد</div>
+      </div>
+    </div>
+
+    <!-- سين 1 -->
+    <div class="section">
+      <h2>سين - 1</h2>
+      <div class="row">
+        <input type="text" id="sin1Name" placeholder="المسمى (مثل: سين 10)">
+        <input type="text" id="sin1Code" placeholder="الرمز (سيُستخدم P-000 تلقائيًا)">
+        <button class="btn btn-success" onclick="addItem('sin1', 'sin1Name', 'sin1Code')">➕</button>
+      </div>
+      <div class="list-group" id="sin1List">
+        <div class="empty-list">لا توجد وحدات مضافة</div>
+      </div>
+    </div>
+
+    <!-- سين 2 -->
+    <div class="section">
+      <h2>سين - 2</h2>
+      <div class="row">
+        <input type="text" id="sin2Name" placeholder="المسمى (مثل: سين 20)">
+        <input type="text" id="sin2Code" placeholder="الرمز (سيُستخدم P-000 تلقائيًا)">
+        <button class="btn btn-success" onclick="addItem('sin2', 'sin2Name', 'sin2Code')">➕</button>
+      </div>
+      <div class="list-group" id="sin2List">
+        <div class="empty-list">لا توجد وحدات مضافة</div>
+      </div>
+    </div>
+
+    <!-- باء 1 -->
+    <div class="section">
+      <h2>باء - 1</h2>
+      <div class="row">
+        <input type="text" id="ba1Name" placeholder="المسمى (مثل: باء 10)">
+        <input type="text" id="ba1Code" placeholder="الرمز (سيُستخدم P-000 تلقائيًا)">
+        <button class="btn btn-success" onclick="addItem('ba1', 'ba1Name', 'ba1Code')">➕</button>
+      </div>
+      <div class="list-group" id="ba1List">
+        <div class="empty-list">لا توجد وحدات مضافة</div>
+      </div>
+    </div>
+
+    <!-- الوحدات المشتركة -->
+    <div class="section">
+      <h2>الوحدات المشتركة</h2>
+      <div class="row">
+        <input type="text" id="unitName" placeholder="المسمى (مثل: م ردع 1)">
+        <input type="text" id="unitCode" placeholder="الرمز (سيُستخدم P-000 تلقائيًا)">
+        <button class="btn btn-success" onclick="addItem('units', 'unitName', 'unitCode')">➕</button>
+      </div>
+      <div class="list-group" id="unitsList">
+        <div class="empty-list">لا توجد وحدات مضافة</div>
+      </div>
+    </div>
+
+    <!-- الدورات المفعلة -->
+    <div class="section">
+      <h2>الدورات المفعلة</h2>
+      <div class="row">
+        <input type="text" id="patrolName" placeholder="اسم الدورة (مثل: دورية جنوب)">
+        <input type="text" id="patrolCode" placeholder="الرمز (سيُستخدم P-000 تلقائيًا)">
+        <button class="btn btn-success" onclick="addItem('patrols', 'patrolName', 'patrolCode')">➕</button>
+      </div>
+      <div class="list-group" id="patrolsList">
+        <div class="empty-list">لا توجد دورات مضافة</div>
+      </div>
+    </div>
+
+    <!-- المعلومات الإضافية -->
+    <div class="section">
+      <h2>المعلومات الإضافية</h2>
+
+      <label>الشرطة العسكرية</label>
+      <input type="text" id="militaryPolice" placeholder="لا يوجد">
+
+      <label>ضباط الخفر</label>
+      <input type="text" id="guardOfficers" placeholder="يوجد : P-061">
+
+      <label>تسجيل الخروج</label>
+      <input type="text" id="checkout" placeholder="في تمام الساعة 7:00 صباحاً">
+    </div>
+
+    <!-- إنشاء ونسخ -->
+    <div class="section" style="text-align: center;">
+      <button class="btn btn-primary" onclick="generateReport()">🖨️ إنشاء التقرير</button>
+      <div id="output" class="output-box"></div>
+      <button class="btn btn-warning" onclick="copyReport()">📋 نسخ التقرير</button>
+    </div>
+
+    <footer>
+      &copy; 2025 — تصميم وتطوير: عمر الحماد
+    </footer>
+  </div>
+
+  <script>
+    // === تهيئة الوضع ===
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    document.body.setAttribute('data-theme', savedTheme);
+    updateThemeButton(savedTheme);
+
+    function toggleTheme() {
+      const current = document.body.getAttribute('data-theme');
+      const newTheme = current === 'light' ? 'dark' : 'light';
+      document.body.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      updateThemeButton(newTheme);
+    }
+
+    function updateThemeButton(theme) {
+      const btn = document.getElementById('themeToggle');
+      btn.textContent = theme === 'dark' ? '🌙' : '🌞';
+    }
+
+    // === منطق التقرير ===
+    const data = {
+      leadership: [],
+      officers: [],
+      sin1: [],
+      sin2: [],
+      ba1: [],
+      units: [],
+      patrols: []
+    };
+
+    function addSimpleItem(section, inputId) {
+      const val = document.getElementById(inputId).value.trim();
+      if (!val) { alert('⚠️ الحقل فارغ.'); return; }
+      data[section].push(val);
+      renderList(section);
+      document.getElementById(inputId).value = '';
+    }
+
+    function addItem(section, nameId, codeId) {
+      const name = document.getElementById(nameId).value.trim();
+      if (!name) { alert('⚠️ أدخل المسمى أولاً.'); return; }
+      const code = document.getElementById(codeId).value.trim() || 'P-000';
+      data[section].push({ name, code });
+      renderList(section);
+      document.getElementById(nameId).value = '';
+      document.getElementById(codeId).value = '';
+    }
+
+    function removeItem(section, index) {
+      data[section].splice(index, 1);
+      renderList(section);
+    }
+
+    function renderList(section) {
+      const listDiv = document.getElementById(`${section}List`);
+      const items = data[section];
+      if (items.length === 0) {
+        listDiv.innerHTML = `<div class="empty-list">لا توجد وحدات مضافة</div>`;
+        return;
+      }
+
+      if (section === 'leadership') {
+        listDiv.innerHTML = items.map((item, i) => `
+          <div class="list-item">
+            ${item}
+            <button onclick="removeItem('${section}', ${i})">×</button>
+          </div>
+        `).join('');
+      } else {
+        listDiv.innerHTML = items.map((item, i) => `
+          <div class="list-item">
+            ${item.name}
+            <button onclick="removeItem('${section}', ${i})">×</button>
+          </div>
+        `).join('');
+      }
+    }
+
+    function formatDiscordMention(input) {
+      if (!input) return '<@>';
+      input = input.trim();
+      if (input.startsWith('<@') && input.endsWith('>')) return input;
+      if (/^\d+$/.test(input)) return `<@${input}>`;
+      return input;
+    }
+
+    function generateReport() {
+      const t1 = document.getElementById('timeStart').value.trim() || '---';
+      const t2 = document.getElementById('timeEnd').value.trim() || '---';
+      const ops = formatDiscordMention(document.getElementById('operations').value);
+      const dep = formatDiscordMention(document.getElementById('deputy').value);
+      const mp = document.getElementById('militaryPolice').value.trim() || 'لا يوجد';
+      const guard = document.getElementById('guardOfficers').value.trim() || 'لا يوجد';
+      const checkout = document.getElementById('checkout').value.trim() || `في تمام الساعة ${t2}`;
+
+      const leadershipText = data.leadership.length ? data.leadership.join('\n') : '---';
+      const officersText = data.officers.map(o => `${o.name} | ${o.code}`).join('\n') || 'لا يوجد';
+
+      // ✅ تنسيق جديد: "10 سين | P-888" — مثل الصورة
+      const sin1Text = data.sin1.length 
+        ? data.sin1.map(o => `${o.name.split(' ')[0]} ${o.name.split(' ')[1]} | ${o.code}`).join('\n')
+        : '';
+
+      const sin2Text = data.sin2.length 
+        ? data.sin2.map(o => `${o.name.split(' ')[0]} ${o.name.split(' ')[1]} | ${o.code}`).join('\n')
+        : '';
+
+      const ba1Text = data.ba1.length 
+        ? data.ba1.map(o => `${o.name.split(' ')[0]} ${o.name.split(' ')[1]} | ${o.code}`).join('\n')
+        : '';
+
+      const unitsText = data.units.map(o => `${o.name} | ${o.code}`).join('\n') || 'لا يوجد';
+      const patrolsText = data.patrols.map(o => `${o.name} | ${o.code}`).join('\n') || 'لا يوجد';
+
+      // ✅ التنسيق المطلوب: مسافات متساوية بين الأقسام
+      let report = `تم استلام مهام العمليات لمنطقة ساندي وبوليتو في تمام الساعة ${t1} إلى في تمام الساعة ${t2}
+
+الــعمــلـيـات |  ${ops}
+
+نــائـــب الــعمــلـيـات |  ${dep}
+
+—————————————————
+
+الـقـيـادات :
+${leadershipText}
+—————————————————
+
+الـضـبـاط :
+
+${officersText}
+
+—————————————————
+
+الـدورات الـمـفـعـلـة :
+
+${patrolsText}
+—————————————————
+
+الـشـرطـة الـعـسـكـريـة :
+
+${mp} :
+—————————————————
+ضباط خفر
+
+${guard}
+
+—————————————————
+
+1 - سين :
+
+${sin1Text}
+
+————————————————— 
+2 - سين :
+
+${sin2Text}
+
+—————————————————
+
+1 - باء :
+
+${ba1Text}
+
+—————————————————
+
+الـوحـدات الـمـشـتـركـة :
+${unitsText}
+
+—————————————————
+
+تـسـجـيـل الـخـروج : ${checkout}`;
+
+      document.getElementById('output').textContent = report;
+    }
+
+    function copyReport() {
+      const text = document.getElementById('output').textContent.trim();
+      if (!text) { alert('⚠️ لا يوجد تقرير.'); return; }
+
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => {
+          alert('✅ تم النسخ بنجاح!');
+        }).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    function fallbackCopy() {
+      const text = document.getElementById('output').textContent.trim();
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.cssText = 'position:fixed;opacity:0;';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        alert('✅ تم النسخ (طريقة احتياطية).');
+      } catch (e) {
+        alert('❌ فشل النسخ. جرّب Ctrl+A ثم Ctrl+C.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // تهيئة القوائم
+    Object.keys(data).forEach(renderList);
+  </script>
+</body>
+</html>
